@@ -35,6 +35,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -43,6 +44,8 @@ import com.example.data.model.SavedItemType
 import com.example.ui.screens.FolderChipItem
 import com.example.ui.screens.getFolderIconRes
 import com.example.ui.screens.parseHexColor
+import com.example.ui.util.folderDisplayLabel
+import com.example.ui.util.sortDisplayLabel
 import com.example.ui.viewmodel.CobaltViewModel
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -126,13 +129,13 @@ fun HomeFilterBottomSheet(
                     }
                     Column {
                         Text(
-                            text = "Filter & Sort",
+                            text = stringResource(R.string.filter_title),
                             style = MaterialTheme.typography.titleMedium,
                             fontWeight = FontWeight.Bold,
                             color = MaterialTheme.colorScheme.onSurface
                         )
                         Text(
-                            text = "ORGANIZATION & ARCHIVE",
+                            text = stringResource(R.string.filter_kicker),
                             style = MaterialTheme.typography.labelSmall,
                             fontWeight = FontWeight.SemiBold,
                             color = MaterialTheme.colorScheme.secondary,
@@ -147,7 +150,7 @@ fun HomeFilterBottomSheet(
                         contentPadding = PaddingValues(horizontal = 12.dp, vertical = 6.dp)
                     ) {
                         Text(
-                            text = "Reset",
+                            text = stringResource(R.string.filter_reset),
                             style = MaterialTheme.typography.labelLarge,
                             fontWeight = FontWeight.Bold,
                             color = MaterialTheme.colorScheme.primary
@@ -162,8 +165,8 @@ fun HomeFilterBottomSheet(
                 verticalArrangement = Arrangement.spacedBy(8.dp)
             ) {
                 SettingsSubsectionHeader(
-                    title = "SORT BY",
-                    description = "Change the order of your captured items"
+                    title = stringResource(R.string.filter_sort_by),
+                    description = stringResource(R.string.filter_sort_desc)
                 )
                 LazyRow(
                     state = sortListState,
@@ -189,7 +192,7 @@ fun HomeFilterBottomSheet(
                                 .clickable { viewModel.setHomeSortOrder(sort) }
                         ) {
                             Text(
-                                text = sort,
+                                text = sortDisplayLabel(sort),
                                 style = MaterialTheme.typography.labelLarge,
                                 fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Medium,
                                 maxLines = 1,
@@ -207,8 +210,10 @@ fun HomeFilterBottomSheet(
                 verticalArrangement = Arrangement.spacedBy(8.dp)
             ) {
                 SettingsSubsectionHeader(
-                    title = "FOLDERS",
-                    description = if (selectedFolder != "All") "Current filter: $selectedFolder" else "All folders & categories"
+                    title = stringResource(R.string.filter_folders),
+                    description = if (selectedFolder != "All")
+                        stringResource(R.string.filter_current, folderDisplayLabel(selectedFolder))
+                    else stringResource(R.string.filter_folders_all_desc)
                 )
 
                 LazyRow(
@@ -225,6 +230,7 @@ fun HomeFilterBottomSheet(
                         val isSelected = selectedFolder == "All"
                         FolderChipItem(
                             folder = "All",
+                            label = folderDisplayLabel("All"),
                             isSelected = isSelected,
                             painter = painterResource(id = R.drawable.ic_custom_folder),
                             onClick = { viewModel.setFolderFilter("All") }
@@ -241,6 +247,7 @@ fun HomeFilterBottomSheet(
                         }
                         FolderChipItem(
                             folder = folder,
+                            label = folderDisplayLabel(folder),
                             isSelected = isSelected,
                             painter = painterResource(id = iconRes),
                             accentColor = folderAccentColor,
@@ -263,6 +270,7 @@ fun HomeFilterBottomSheet(
                         }
                         FolderChipItem(
                             folder = category,
+                            label = folderDisplayLabel(category),
                             isSelected = isSelected,
                             painter = painter,
                             onClick = { viewModel.setFolderFilter(category) }
@@ -274,6 +282,7 @@ fun HomeFilterBottomSheet(
                         val isSelected = selectedFolder == "Archive"
                         FolderChipItem(
                             folder = "Archive",
+                            label = folderDisplayLabel("Archive"),
                             isSelected = isSelected,
                             painter = painterResource(id = R.drawable.ic_custom_archive),
                             onClick = { viewModel.setFolderFilter("Archive") }
@@ -297,7 +306,8 @@ fun HomeFilterBottomSheet(
                 )
             ) {
                 Text(
-                    text = if (itemCount > 0) "Show $itemCount Items" else "Done",
+                    text = if (itemCount > 0) stringResource(R.string.filter_show_count, itemCount)
+                    else stringResource(R.string.filter_done),
                     style = MaterialTheme.typography.titleMedium,
                     fontWeight = FontWeight.Bold
                 )

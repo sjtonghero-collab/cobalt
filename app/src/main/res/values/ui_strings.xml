@@ -98,4 +98,41 @@
     <string name="editor_click_extract">Click to attempt metadata extraction</string>
     <string name="editor_title_field">Title</string>
     <string name="editor_title_too_long">Title cannot exceed 200 characters</string>
+
+    <!-- Categories, sort and filter -->
+    <string name="category_all">All</string>
+    <string name="category_links">Links</string>
+    <string name="category_images">Images</string>
+    <string name="category_videos">Videos</string>
+    <string name="category_code">Code</string>
+    <string name="category_text">Text</string>
+    <string name="category_audio">Audio</string>
+    <string name="category_movies">Movies &amp; Anime</string>
+    <string name="category_archive">Archive</string>
+
+    <string name="sort_newest">Newest</string>
+    <string name="sort_oldest">Oldest</string>
+    <string name="sort_title">Title A-Z</string>
+    <string name="sort_size">Size</string>
+
+    <string name="filter_title">Filter &amp; Sort</string>
+    <string name="filter_kicker">ORGANIZATION &amp; ARCHIVE</string>
+    <string name="filter_reset">Reset</string>
+    <string name="filter_sort_by">SORT BY</string>
+    <string name="filter_sort_desc">Change the order of your captured items</string>
+    <string name="filter_folders">FOLDERS</string>
+    <string name="filter_folders_all_desc">All folders &amp; categories</string>
+    <string name="filter_current">Current filter: %1$s</string>
+    <string name="filter_show_count">Show %1$d Items</string>
+    <string name="filter_done">Done</string>
+
+    <!-- Trash -->
+    <string name="trash_move_action">Move to Trash</string>
+    <string name="trash_delete_action">Delete permanently</string>
+    <string name="trash_subject_one">this item</string>
+    <string name="trash_subject_many">these items</string>
+    <string name="trash_move_message">Move %1$s to Trash? You can restore them for %2$d days, or delete them permanently from Storage → Trash.</string>
+    <string name="trash_delete_message">Delete %1$s permanently? Trash is off. Undo is available briefly; after that the items and their saved versions and recovery files are permanently removed.</string>
+    <string name="note_actions_trash_subtitle_on">Restore from Storage → Trash for 30 days</string>
+    <string name="note_actions_trash_subtitle_off">Trash is off; only a brief Undo is available</string>
 </resources>

@@ -1,17 +1,25 @@
 package com.example.notes
 
+import android.content.Context
+import androidx.test.core.app.ApplicationProvider
 import org.junit.Assert.*
 import org.junit.Test
+import org.junit.runner.RunWith
+import org.robolectric.RobolectricTestRunner
+import org.robolectric.annotation.Config
 
+@RunWith(RobolectricTestRunner::class)
+@Config(sdk = [36])
 class TrashPolicyTest {
     @Test fun warningMatchesRetentionAndUndoOnlyDeletion() {
-        assertEquals("Move to Trash", TrashPolicy.deletionAction(true))
-        assertEquals("Delete permanently", TrashPolicy.deletionAction(false))
-        assertTrue(TrashPolicy.deletionMessage(true).contains("30 days"))
-        assertFalse(TrashPolicy.deletionMessage(true).contains("cannot be undone"))
-        assertTrue(TrashPolicy.deletionMessage(false).contains("Trash is off"))
-        assertTrue(TrashPolicy.deletionMessage(false).contains("Undo is available briefly"))
-        assertTrue(TrashPolicy.deletionMessage(true, true).contains("these items"))
+        val context = ApplicationProvider.getApplicationContext<Context>()
+        assertEquals("Move to Trash", TrashPolicy.deletionAction(context, true))
+        assertEquals("Delete permanently", TrashPolicy.deletionAction(context, false))
+        assertTrue(TrashPolicy.deletionMessage(context, true).contains("30 days"))
+        assertFalse(TrashPolicy.deletionMessage(context, true).contains("cannot be undone"))
+        assertTrue(TrashPolicy.deletionMessage(context, false).contains("Trash is off"))
+        assertTrue(TrashPolicy.deletionMessage(context, false).contains("Undo is available briefly"))
+        assertTrue(TrashPolicy.deletionMessage(context, true, true).contains("these items"))
     }
     @Test fun retentionAndRoundedDaysHaveExactBoundaries() {
         val start = 1_000_000L

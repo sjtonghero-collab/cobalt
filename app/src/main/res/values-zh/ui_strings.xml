@@ -98,4 +98,41 @@
     <string name="editor_click_extract">点一下尝试解析网页信息</string>
     <string name="editor_title_field">标题</string>
     <string name="editor_title_too_long">标题不能超过 200 个字符</string>
+
+    <!-- Categories, sort and filter -->
+    <string name="category_all">全部</string>
+    <string name="category_links">链接</string>
+    <string name="category_images">图片</string>
+    <string name="category_videos">视频</string>
+    <string name="category_code">代码</string>
+    <string name="category_text">文字</string>
+    <string name="category_audio">音频</string>
+    <string name="category_movies">影视与番剧</string>
+    <string name="category_archive">归档</string>
+
+    <string name="sort_newest">最新</string>
+    <string name="sort_oldest">最早</string>
+    <string name="sort_title">标题 A-Z</string>
+    <string name="sort_size">大小</string>
+
+    <string name="filter_title">筛选与排序</string>
+    <string name="filter_kicker">整理与归档</string>
+    <string name="filter_reset">重置</string>
+    <string name="filter_sort_by">排序方式</string>
+    <string name="filter_sort_desc">调整条目的排列顺序</string>
+    <string name="filter_folders">分组</string>
+    <string name="filter_folders_all_desc">全部分组与分类</string>
+    <string name="filter_current">当前筛选：%1$s</string>
+    <string name="filter_show_count">显示 %1$d 条</string>
+    <string name="filter_done">完成</string>
+
+    <!-- Trash -->
+    <string name="trash_move_action">移到回收站</string>
+    <string name="trash_delete_action">永久删除</string>
+    <string name="trash_subject_one">这条</string>
+    <string name="trash_subject_many">这些条目</string>
+    <string name="trash_move_message">把%1$s移到回收站？%2$d 天内可以恢复，也可以到「存储 → 回收站」永久删除。</string>
+    <string name="trash_delete_message">永久删除%1$s？回收站已关闭。短时间内可以撤销，之后条目及其历史版本、恢复文件都会被彻底清除。</string>
+    <string name="note_actions_trash_subtitle_on">可在「存储 → 回收站」里恢复，保留 30 天</string>
+    <string name="note_actions_trash_subtitle_off">回收站已关闭，只提供短暂的撤销</string>
 </resources>

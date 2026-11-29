@@ -27,8 +27,8 @@ android {
     applicationId = "com.hanan_bhatti.cobalt"
     minSdk = 24
     targetSdk = 37
-    versionCode = 22
-    versionName = "2.3.0-zh.2"
+    versionCode = 23
+    versionName = "2.3.0-zh.3"
     buildConfigField("boolean", "WEB_COMPANION_ENABLED", "false")
 
     manifestPlaceholders["appName"] = "@string/app_name"

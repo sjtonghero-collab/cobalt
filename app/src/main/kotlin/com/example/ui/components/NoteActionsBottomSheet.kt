@@ -251,8 +251,11 @@ fun NoteActionsBottomSheet(
             ) {
                 NoteActionRowItem(
                     icon = painterResource(id = R.drawable.ic_custom_delete),
-                    title = com.example.notes.TrashPolicy.deletionAction(trashEnabled),
-                    subtitle = if (trashEnabled) "Restore from Storage → Trash for 30 days" else "Trash is off; only a brief Undo is available",
+                    title = com.example.notes.TrashPolicy.deletionAction(context, trashEnabled),
+                    subtitle = context.getString(
+                        if (trashEnabled) com.example.R.string.note_actions_trash_subtitle_on
+                        else com.example.R.string.note_actions_trash_subtitle_off
+                    ),
                     iconTint = MaterialTheme.colorScheme.error,
                     iconBgColor = MaterialTheme.colorScheme.errorContainer.copy(alpha = 0.35f),
                     titleColor = MaterialTheme.colorScheme.error,

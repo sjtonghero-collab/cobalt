@@ -101,6 +101,7 @@ import com.example.data.model.SavedItemType
 import com.example.data.model.getBestImagePath
 import com.example.ui.components.CobaltWelcomeIllustration
 import com.example.ui.components.HowToCaptureBottomSheet
+import com.example.ui.util.folderDisplayLabel
 import com.example.ui.viewmodel.CobaltViewModel
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
@@ -539,7 +540,7 @@ fun HomeScreen(
                                 )
                             }
                             Text(
-                                text = if (selectedFolder != "All") stringResource(R.string.home_folder_count, items.size, selectedFolder) else stringResource(R.string.home_item_count, items.size),
+                                text = if (selectedFolder != "All") stringResource(R.string.home_folder_count, items.size, folderDisplayLabel(selectedFolder)) else stringResource(R.string.home_item_count, items.size),
                                 fontSize = 14.sp,
                                 fontWeight = FontWeight.Normal,
                                 color = MaterialTheme.colorScheme.secondary,
@@ -732,7 +733,7 @@ fun HomeScreen(
                         }
                     }
                     val filterTitle = if (filterCategory.first == 0) {
-                        stringResource(R.string.home_empty_folder_title, selectedFolder)
+                        stringResource(R.string.home_empty_folder_title, folderDisplayLabel(selectedFolder))
                     } else {
                         stringResource(filterCategory.first)
                     }
@@ -1721,7 +1722,8 @@ fun FolderChipItem(
     isSelected: Boolean,
     painter: androidx.compose.ui.graphics.painter.Painter,
     onClick: () -> Unit,
-    accentColor: Color? = null
+    accentColor: Color? = null,
+    label: String = folder
 ) {
     val chipAccentColor = accentColor ?: MaterialTheme.colorScheme.primary
     val isDark = com.example.ui.theme.LocalIsDarkTheme.current
@@ -1769,7 +1771,7 @@ fun FolderChipItem(
                 }
             )
             Text(
-                text = folder,
+                text = label,
                 style = MaterialTheme.typography.labelLarge,
                 fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Medium
             )

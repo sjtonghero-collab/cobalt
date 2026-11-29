@@ -74,9 +74,9 @@ jobs:
           tag_name: zh-v${{ steps.version.outputs.name }}
           name: Cobalt 中文 v${{ steps.version.outputs.name }}
           body: |
-            简体中文界面（设置、侧边栏、速记）构建。
+            简体中文界面：主页、速记编辑器、筛选与排序、设置与侧边栏。
 
-            安装前请确认已卸载官方 Cobalt（签名不同，无法覆盖安装）。
+            首次安装请先卸载官方 Cobalt（签名不同，无法覆盖安装）；本系列 zh 版本之间可直接覆盖升级。
           draft: false
           prerelease: false
           fail_on_unmatched_files: true
