@@ -79,6 +79,7 @@ import androidx.compose.ui.unit.Velocity
 import com.example.ui.components.bounceClick
 import com.example.ui.components.InlineNewFolderCreator
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.stringResource
 import com.example.R
 import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.ui.zIndex
@@ -203,6 +204,7 @@ fun HomeScreen(
     var itemToManageFolders by remember { mutableStateOf<SavedItem?>(null) }
     var isFabExpanded by remember { mutableStateOf(false) }
     val isRecentCapturesExpanded by viewModel.isRecentCapturesExpanded.collectAsState()
+    val context = LocalContext.current
 
     val speechRecognizerLauncher = androidx.activity.compose.rememberLauncherForActivityResult(
         contract = androidx.activity.result.contract.ActivityResultContracts.StartActivityForResult()
@@ -215,8 +217,8 @@ fun HomeScreen(
                 viewModel.startManualCapture(SavedItemType.AUDIO)
                 viewModel.updateActiveCaptureItem { item ->
                     item.copy(
-                        title = "Voice Memo",
-                        content = "Transcription: $recognizedText"
+                        title = context.getString(R.string.home_voice_memo),
+                        content = context.getString(R.string.home_transcription_content, recognizedText)
                     )
                 }
                 viewModel.saveActiveItem()
@@ -224,7 +226,6 @@ fun HomeScreen(
         }
     }
     val focusManager = LocalFocusManager.current
-    val context = LocalContext.current
     val prefs = remember { context.getSharedPreferences("draft_prefs", android.content.Context.MODE_PRIVATE) }
     var showSearchPageOverlay by remember { mutableStateOf(false) }
 
@@ -463,7 +464,7 @@ fun HomeScreen(
                         ) {
                             Icon(
                                 painter = painterResource(id = R.drawable.ic_custom_close),
-                                contentDescription = "Clear selection",
+                                contentDescription = stringResource(R.string.home_clear_selection),
                                 tint = MaterialTheme.colorScheme.onPrimaryContainer
                             )
                         }
@@ -484,7 +485,7 @@ fun HomeScreen(
                                 painter = painterResource(
                                     id = if (isAllSelected) R.drawable.ic_custom_select_all_bold else R.drawable.ic_custom_select_all
                                 ),
-                                contentDescription = if (isAllSelected) "Deselect all" else "Select all",
+                                contentDescription = stringResource(if (isAllSelected) R.string.home_deselect_all else R.string.home_select_all),
                                 tint = MaterialTheme.colorScheme.primary
                             )
                         }
@@ -494,7 +495,7 @@ fun HomeScreen(
                         ) {
                             Icon(
                                 painter = painterResource(id = R.drawable.ic_custom_folder),
-                                contentDescription = "Bulk tag folders",
+                                contentDescription = stringResource(R.string.home_bulk_tag),
                                 tint = MaterialTheme.colorScheme.primary
                             )
                         }
@@ -504,7 +505,7 @@ fun HomeScreen(
                         ) {
                             Icon(
                                 painter = painterResource(id = R.drawable.ic_custom_delete),
-                                contentDescription = "Bulk delete selected",
+                                contentDescription = stringResource(R.string.home_bulk_delete),
                                 tint = MaterialTheme.colorScheme.error
                             )
                         }
@@ -538,7 +539,7 @@ fun HomeScreen(
                                 )
                             }
                             Text(
-                                text = if (selectedFolder != "All") "${items.size} in $selectedFolder" else "${items.size} items captured",
+                                text = if (selectedFolder != "All") stringResource(R.string.home_folder_count, items.size, selectedFolder) else stringResource(R.string.home_item_count, items.size),
                                 fontSize = 14.sp,
                                 fontWeight = FontWeight.Normal,
                                 color = MaterialTheme.colorScheme.secondary,
@@ -554,7 +555,7 @@ fun HomeScreen(
                             Box(contentAlignment = Alignment.Center) {
                                 Icon(
                                     painter = painterResource(id = R.drawable.ic_custom_filter),
-                                    contentDescription = "Filter and Sort",
+                                    contentDescription = stringResource(R.string.home_filter_sort),
                                     tint = if (hasActiveFilters) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onBackground
                                 )
                                 if (hasActiveFilters) {
@@ -573,7 +574,7 @@ fun HomeScreen(
                         ) {
                             Icon(
                                 painter = painterResource(id = if (isListView) R.drawable.ic_custom_grid else R.drawable.ic_custom_list),
-                                contentDescription = if (isListView) "Switch to Grid View" else "Switch to List View",
+                                contentDescription = stringResource(if (isListView) R.string.home_switch_grid else R.string.home_switch_list),
                                 tint = MaterialTheme.colorScheme.onBackground
                             )
                         }
@@ -689,7 +690,7 @@ fun HomeScreen(
                             )
                             Spacer(modifier = Modifier.height(16.dp))
                             Text(
-                                text = "No matching items",
+                                text = stringResource(R.string.home_no_match_title),
                                 style = MaterialTheme.typography.titleMedium,
                                 fontWeight = FontWeight.SemiBold,
                                 color = MaterialTheme.colorScheme.onBackground,
@@ -697,7 +698,7 @@ fun HomeScreen(
                             )
                             Spacer(modifier = Modifier.height(6.dp))
                             Text(
-                                text = "Try a different search.",
+                                text = stringResource(R.string.home_no_match_body),
                                 style = MaterialTheme.typography.bodyMedium,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                                 textAlign = androidx.compose.ui.text.style.TextAlign.Center
@@ -707,7 +708,7 @@ fun HomeScreen(
                                 onClick = { viewModel.setSearchQuery("") }
                             ) {
                                 Text(
-                                    text = "Clear search",
+                                    text = stringResource(R.string.home_clear_search),
                                     style = MaterialTheme.typography.labelLarge,
                                     fontWeight = FontWeight.SemiBold,
                                     color = MaterialTheme.colorScheme.primary
@@ -720,16 +721,22 @@ fun HomeScreen(
                     // State C: User has saved items, but current category/filter has no results
                     val filterCategory = remember(selectedFolder) {
                         when (selectedFolder) {
-                            "Videos" -> Triple("No videos found", "There are no saved videos matching this view.", R.drawable.ic_custom_video)
-                            "Images" -> Triple("No images found", "There are no saved images matching this view.", R.drawable.ic_custom_image)
-                            "Links" -> Triple("No links found", "There are no saved links matching this view.", R.drawable.ic_custom_link)
-                            "Notes" -> Triple("No notes found", "There are no saved notes matching this view.", R.drawable.ic_custom_text)
-                            "Audio" -> Triple("No audio found", "There are no saved audio clips matching this view.", R.drawable.ic_custom_voice)
-                            "Code" -> Triple("No code found", "There are no saved code snippets matching this view.", R.drawable.ic_custom_code)
-                            "Archive" -> Triple("Archive is empty", "There are no archived items matching this view.", R.drawable.ic_custom_archive)
-                            else -> Triple("No items in $selectedFolder", "There are no saved items matching this view.", R.drawable.ic_custom_folder)
+                            "Videos" -> Triple(R.string.home_empty_videos_title, R.string.home_empty_videos_body, R.drawable.ic_custom_video)
+                            "Images" -> Triple(R.string.home_empty_images_title, R.string.home_empty_images_body, R.drawable.ic_custom_image)
+                            "Links" -> Triple(R.string.home_empty_links_title, R.string.home_empty_links_body, R.drawable.ic_custom_link)
+                            "Notes" -> Triple(R.string.home_empty_notes_title, R.string.home_empty_notes_body, R.drawable.ic_custom_text)
+                            "Audio" -> Triple(R.string.home_empty_audio_title, R.string.home_empty_audio_body, R.drawable.ic_custom_voice)
+                            "Code" -> Triple(R.string.home_empty_code_title, R.string.home_empty_code_body, R.drawable.ic_custom_code)
+                            "Archive" -> Triple(R.string.home_empty_archive_title, R.string.home_empty_archive_body, R.drawable.ic_custom_archive)
+                            else -> Triple(0, R.string.home_empty_folder_body, R.drawable.ic_custom_folder)
                         }
                     }
+                    val filterTitle = if (filterCategory.first == 0) {
+                        stringResource(R.string.home_empty_folder_title, selectedFolder)
+                    } else {
+                        stringResource(filterCategory.first)
+                    }
+                    val filterBody = stringResource(filterCategory.second)
                     Box(
                         modifier = Modifier
                             .weight(1f)
@@ -752,7 +759,7 @@ fun HomeScreen(
                             )
                             Spacer(modifier = Modifier.height(16.dp))
                             Text(
-                                text = filterCategory.first,
+                                text = filterTitle,
                                 style = MaterialTheme.typography.titleMedium,
                                 fontWeight = FontWeight.SemiBold,
                                 color = MaterialTheme.colorScheme.onBackground,
@@ -760,7 +767,7 @@ fun HomeScreen(
                             )
                             Spacer(modifier = Modifier.height(6.dp))
                             Text(
-                                text = filterCategory.second,
+                                text = filterBody,
                                 style = MaterialTheme.typography.bodyMedium,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                                 textAlign = androidx.compose.ui.text.style.TextAlign.Center
@@ -775,7 +782,7 @@ fun HomeScreen(
                                 )
                             ) {
                                 Text(
-                                    text = "Clear filter",
+                                    text = stringResource(R.string.home_clear_filter),
                                     style = MaterialTheme.typography.labelLarge,
                                     fontWeight = FontWeight.SemiBold
                                 )
@@ -820,7 +827,7 @@ fun HomeScreen(
                             Spacer(modifier = Modifier.height(16.dp))
 
                             Text(
-                                text = "Nothing saved yet",
+                                text = stringResource(R.string.home_nothing_title),
                                 style = MaterialTheme.typography.titleMedium,
                                 fontWeight = FontWeight.Bold,
                                 color = MaterialTheme.colorScheme.onBackground,
@@ -830,7 +837,7 @@ fun HomeScreen(
                             Spacer(modifier = Modifier.height(6.dp))
 
                             Text(
-                                text = "Your saved items will appear here.",
+                                text = stringResource(R.string.home_nothing_body),
                                 style = MaterialTheme.typography.bodyMedium,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                                 textAlign = androidx.compose.ui.text.style.TextAlign.Center
@@ -860,7 +867,7 @@ fun HomeScreen(
                                     )
                                     Spacer(modifier = Modifier.width(8.dp))
                                     Text(
-                                        text = "Add something",
+                                        text = stringResource(R.string.home_add_something),
                                         style = MaterialTheme.typography.labelLarge,
                                         fontWeight = FontWeight.SemiBold
                                     )
@@ -891,7 +898,7 @@ fun HomeScreen(
                             Spacer(modifier = Modifier.height(22.dp))
 
                             Text(
-                                text = "Welcome to Cobalt",
+                                text = stringResource(R.string.home_welcome_title),
                                 style = MaterialTheme.typography.titleLarge,
                                 fontWeight = FontWeight.SemiBold,
                                 fontSize = 22.sp,
@@ -902,7 +909,7 @@ fun HomeScreen(
                             Spacer(modifier = Modifier.height(8.dp))
 
                             Text(
-                                text = "Save links, notes, images, code, and anything worth keeping.",
+                                text = stringResource(R.string.home_welcome_body),
                                 style = MaterialTheme.typography.bodyMedium,
                                 fontSize = 14.sp,
                                 lineHeight = 20.sp,
@@ -938,7 +945,7 @@ fun HomeScreen(
                                     )
                                     Spacer(modifier = Modifier.width(8.dp))
                                     Text(
-                                        text = "Add your first item",
+                                        text = stringResource(R.string.home_add_first),
                                         style = MaterialTheme.typography.labelLarge,
                                         fontWeight = FontWeight.SemiBold
                                     )
@@ -971,7 +978,7 @@ fun HomeScreen(
                                     )
                                     Spacer(modifier = Modifier.width(8.dp))
                                     Text(
-                                        text = "How to capture",
+                                        text = stringResource(R.string.home_how_to_capture),
                                         style = MaterialTheme.typography.labelLarge,
                                         fontWeight = FontWeight.SemiBold
                                     )
@@ -1184,7 +1191,7 @@ fun HomeScreen(
                 }
                 itemToDelete = null
             },
-            dismissButtonText = "Cancel",
+            dismissButtonText = stringResource(R.string.action_cancel),
             isDestructive = true
         )
     }
@@ -1199,7 +1206,7 @@ fun HomeScreen(
                 viewModel.deleteSelectedItems()
                 showBulkDeleteConfirm = false
             },
-            dismissButtonText = "Cancel",
+            dismissButtonText = stringResource(R.string.action_cancel),
             isDestructive = true
         )
     }
@@ -1210,8 +1217,8 @@ fun HomeScreen(
         val liveItem = items.find { it.id == item.id } ?: item
 
         com.example.ui.components.MoveToFolderDialog(
-            title = "Move / Assign Folders",
-            subtitle = "Assign folders to \"${liveItem.displayTitle(context)}\"",
+            title = stringResource(R.string.home_move_assign_title),
+            subtitle = stringResource(R.string.home_move_assign_subtitle, liveItem.displayTitle(context)),
             customFolders = customFolders,
             customFolderEntities = customFolderEntities,
             allItems = items,
@@ -1240,8 +1247,8 @@ fun HomeScreen(
     // Bulk Tag / Category Assignment Dialog
     if (showBulkTagDialog) {
         com.example.ui.components.MoveToFolderDialog(
-            title = "Move to Folder",
-            subtitle = "Assign ${selectedItemIds.size} selected items to a folder",
+            title = stringResource(R.string.home_move_to_title),
+            subtitle = stringResource(R.string.home_move_to_subtitle, selectedItemIds.size),
             customFolders = customFolders,
             customFolderEntities = customFolderEntities,
             allItems = items,
@@ -1371,9 +1378,9 @@ fun SwipeToDismissWrapper(
                 R.drawable.ic_custom_delete
             }
             val text = if (isArchiveDirection) {
-                if (isArchived) "Restore" else "Archive"
+                if (isArchived) stringResource(R.string.home_restore) else stringResource(R.string.home_archive)
             } else {
-                "Delete"
+                stringResource(R.string.home_delete)
             }
             val alignment = if (isArchiveDirection) Alignment.CenterStart else Alignment.CenterEnd
 
@@ -1523,13 +1530,13 @@ fun OnboardingSharingGuide(
                 Spacer(modifier = Modifier.width(12.dp))
                 Column(modifier = Modifier.weight(1f)) {
                     Text(
-                        text = "Your Cobalt is Ready!",
+                        text = stringResource(R.string.home_ready_title),
                         style = MaterialTheme.typography.titleSmall,
                         fontWeight = FontWeight.Bold,
                         color = MaterialTheme.colorScheme.onSurface
                     )
                     Text(
-                        text = "Share from any app or add notes manually.",
+                        text = stringResource(R.string.home_ready_body),
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
@@ -1542,7 +1549,7 @@ fun OnboardingSharingGuide(
                 ) {
                     Icon(
                         painter = painterResource(id = R.drawable.ic_custom_close),
-                        contentDescription = "Dismiss guide",
+                        contentDescription = stringResource(R.string.home_dismiss_guide),
                         tint = MaterialTheme.colorScheme.onSurfaceVariant,
                         modifier = Modifier.size(14.dp)
                     )
@@ -1550,7 +1557,7 @@ fun OnboardingSharingGuide(
             }
 
             Text(
-                text = "Capture links, photos, code, and notes in seconds.",
+                text = stringResource(R.string.home_guide_lead),
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 modifier = Modifier.fillMaxWidth()
@@ -1563,7 +1570,7 @@ fun OnboardingSharingGuide(
             )
 
             Text(
-                text = "HOW TO GET STARTED",
+                text = stringResource(R.string.home_guide_header),
                 style = MaterialTheme.typography.labelSmall.copy(letterSpacing = 0.8.sp),
                 fontWeight = FontWeight.Bold,
                 color = MaterialTheme.colorScheme.primary,
@@ -1571,20 +1578,20 @@ fun OnboardingSharingGuide(
 
             OnboardingStepRow(
                 stepNumber = "1",
-                title = "Share from any app",
-                description = "Open Chrome, YouTube, Photos, X, or any app and tap Share."
+                title = stringResource(R.string.home_guide_1_title),
+                description = stringResource(R.string.home_guide_1_body)
             )
 
             OnboardingStepRow(
                 stepNumber = "2",
-                title = "Select Cobalt",
-                description = "Pick Cobalt from the share sheet to save it instantly."
+                title = stringResource(R.string.home_guide_2_title),
+                description = stringResource(R.string.home_guide_2_body)
             )
 
             OnboardingStepRow(
                 stepNumber = "3",
-                title = "Or add it manually",
-                description = "Use the + button for a quick note, link, or code snippet."
+                title = stringResource(R.string.home_guide_3_title),
+                description = stringResource(R.string.home_guide_3_body)
             )
         }
     }
@@ -1617,7 +1624,7 @@ fun SharingGuideVisualMockup() {
                     modifier = Modifier.size(18.dp)
                 )
                 Text(
-                    text = "Any App",
+                    text = stringResource(R.string.home_any_app),
                     style = MaterialTheme.typography.labelSmall,
                     fontWeight = FontWeight.SemiBold,
                     textAlign = androidx.compose.ui.text.style.TextAlign.Center,
