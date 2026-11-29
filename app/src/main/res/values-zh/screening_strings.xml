@@ -1,0 +1,4 @@
+<resources>
+    <string name="screening_widget_name">观影卡片</string>
+    <string name="screening_widget_description">从你的 Cobalt 资料库中挑一部电影或剧集，显示封面、进度和下一个推荐。</string>
+</resources>

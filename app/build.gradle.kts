@@ -27,11 +27,11 @@ android {
     applicationId = "com.hanan_bhatti.cobalt"
     minSdk = 24
     targetSdk = 37
-    versionCode = 20
-    versionName = "2.3.0"
+    versionCode = 21
+    versionName = "2.3.0-zh.1"
     buildConfigField("boolean", "WEB_COMPANION_ENABLED", "false")
 
-    manifestPlaceholders["appName"] = "Cobalt"
+    manifestPlaceholders["appName"] = "@string/app_name"
 
     testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
   }

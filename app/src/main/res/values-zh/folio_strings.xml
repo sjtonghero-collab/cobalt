@@ -1,0 +1,4 @@
+<resources>
+    <string name="folio_widget_name">口袋文件夹</string>
+    <string name="folio_widget_description">显示你选定的 Cobalt 文件夹，并准备好两条可打开的已保存条目。</string>
+</resources>

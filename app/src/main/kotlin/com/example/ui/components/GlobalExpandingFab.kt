@@ -57,6 +57,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.unit.dp
@@ -136,20 +137,20 @@ fun GlobalExpandingFab(viewModel: CobaltViewModel, hazeState: HazeState) {
     val compactMenu = LocalConfiguration.current.screenHeightDp < 340 || LocalConfiguration.current.screenWidthDp < 300
     BackHandler(enabled = isFabExpanded) { isFabExpanded = false }
     val items = listOf(
-        RadialMenuItem(R.drawable.ic_custom_edit, "Note", CategoryText.toThemeColor(isDark)) { showQuickNoteOverlay = true },
-        RadialMenuItem(R.drawable.ic_custom_link, "Link", CategoryLink.toThemeColor(isDark)) { viewModel.startManualCapture(SavedItemType.LINK) },
-        RadialMenuItem(R.drawable.ic_custom_image, "Image", CategoryImage.toThemeColor(isDark), imageAction),
-        RadialMenuItem(R.drawable.ic_custom_voice, "Voice", CategoryAudio.toThemeColor(isDark)) { viewModel.startManualCapture(SavedItemType.AUDIO) },
-        RadialMenuItem(R.drawable.ic_transfer_import, "Import", CategoryText.toThemeColor(isDark), importText),
-        RadialMenuItem(R.drawable.ic_custom_more_vert, "More", MaterialTheme.colorScheme.onSurface) { showMoreActions = true }
+        RadialMenuItem(R.drawable.ic_custom_edit, stringResource(R.string.fab_note), CategoryText.toThemeColor(isDark)) { showQuickNoteOverlay = true },
+        RadialMenuItem(R.drawable.ic_custom_link, stringResource(R.string.fab_link), CategoryLink.toThemeColor(isDark)) { viewModel.startManualCapture(SavedItemType.LINK) },
+        RadialMenuItem(R.drawable.ic_custom_image, stringResource(R.string.fab_image), CategoryImage.toThemeColor(isDark), imageAction),
+        RadialMenuItem(R.drawable.ic_custom_voice, stringResource(R.string.fab_voice), CategoryAudio.toThemeColor(isDark)) { viewModel.startManualCapture(SavedItemType.AUDIO) },
+        RadialMenuItem(R.drawable.ic_transfer_import, stringResource(R.string.fab_import), CategoryText.toThemeColor(isDark), importText),
+        RadialMenuItem(R.drawable.ic_custom_more_vert, stringResource(R.string.fab_more), MaterialTheme.colorScheme.onSurface) { showMoreActions = true }
     )
-    if (showMoreActions) FabActionSheet("More actions", listOf(
-        RadialMenuItem(R.drawable.ic_custom_movie, "Movie / Anime", CategoryMedia.toThemeColor(isDark)) { viewModel.openMediaSearchSheet() },
-        RadialMenuItem(R.drawable.ic_custom_add_folder, "New Folder", DefaultFolderColor.toThemeColor(isDark)) { showAddFolderDialog = true },
-        RadialMenuItem(R.drawable.ic_custom_video, "Video", CategoryVideo.toThemeColor(isDark)) { viewModel.startManualCapture(SavedItemType.VIDEO) },
-        RadialMenuItem(R.drawable.ic_custom_code, "Code", CategoryCode.toThemeColor(isDark)) { viewModel.startManualCapture(SavedItemType.CODE) }
+    if (showMoreActions) FabActionSheet(stringResource(R.string.fab_more_actions), listOf(
+        RadialMenuItem(R.drawable.ic_custom_movie, stringResource(R.string.fab_movie_anime), CategoryMedia.toThemeColor(isDark)) { viewModel.openMediaSearchSheet() },
+        RadialMenuItem(R.drawable.ic_custom_add_folder, stringResource(R.string.fab_new_folder), DefaultFolderColor.toThemeColor(isDark)) { showAddFolderDialog = true },
+        RadialMenuItem(R.drawable.ic_custom_video, stringResource(R.string.fab_video), CategoryVideo.toThemeColor(isDark)) { viewModel.startManualCapture(SavedItemType.VIDEO) },
+        RadialMenuItem(R.drawable.ic_custom_code, stringResource(R.string.fab_code), CategoryCode.toThemeColor(isDark)) { viewModel.startManualCapture(SavedItemType.CODE) }
     ), onDismiss = { showMoreActions = false })
-    if (compactMenu && isFabExpanded) FabActionSheet("Add to Cobalt", items, onDismiss = { isFabExpanded = false })
+    if (compactMenu && isFabExpanded) FabActionSheet(stringResource(R.string.fab_add_to_cobalt), items, onDismiss = { isFabExpanded = false })
 
     Box(modifier = Modifier.fillMaxSize()) {
         androidx.compose.animation.AnimatedVisibility(
@@ -208,7 +209,7 @@ fun GlobalExpandingFab(viewModel: CobaltViewModel, hazeState: HazeState) {
                 .padding(bottom = 16.dp, end = 16.dp)
         ) {
             if (compactMenu) FloatingActionButton(onClick = { isFabExpanded = true }, modifier = baseFabModifier.testTag("fab_expand")) {
-                Icon(painterResource(R.drawable.ic_custom_plus), "Add options")
+        Icon(painterResource(R.drawable.ic_custom_plus), stringResource(R.string.fab_add_options))
             } else GestureRadialFab(
                 items = items,
                 isExpanded = isFabExpanded,
@@ -326,7 +327,7 @@ fun GestureRadialFab(
                         modifier = Modifier.size(22.dp))
                 }
             }
-            val label = items.getOrNull(highlightedIndex)?.label ?: "Choose an action"
+            val label = items.getOrNull(highlightedIndex)?.label ?: stringResource(R.string.fab_choose_action)
             Surface(Modifier.align(Alignment.BottomEnd).offset(y = -(radius + 56.dp)),
                 shape = RoundedCornerShape(16.dp), color = MaterialTheme.colorScheme.surfaceContainerHigh) {
                 Text(label, Modifier.padding(horizontal = 14.dp, vertical = 8.dp),
@@ -335,8 +336,8 @@ fun GestureRadialFab(
         }
         Box(Modifier.size(56.dp).testTag("fab_expand").then(fabBaseModifier)
             .semantics {
-                contentDescription = "Add options"
-                stateDescription = if (isExpanded) "Expanded" else "Collapsed"
+                contentDescription = stringResource(R.string.fab_add_options)
+                stateDescription = if (isExpanded) stringResource(R.string.fab_expanded) else stringResource(R.string.fab_collapsed)
                 role = androidx.compose.ui.semantics.Role.Button
                 onClick { toggle(!currentExpanded); true }
             }
@@ -485,7 +486,7 @@ fun ClassicExpandingFab(viewModel: CobaltViewModel, hazeState: HazeState) {
                     ) {
                         // Movie / Anime
                         Row(verticalAlignment = Alignment.CenterVertically) {
-                            Text("Movie / Anime", color = Color.White, fontWeight = FontWeight.Medium, modifier = Modifier.padding(end = 8.dp))
+                            Text(stringResource(R.string.fab_movie_anime), color = Color.White, fontWeight = FontWeight.Medium, modifier = Modifier.padding(end = 8.dp))
                             SmallFloatingActionButton(
                                 onClick = {
                                     isFabExpanded = false
@@ -494,22 +495,22 @@ fun ClassicExpandingFab(viewModel: CobaltViewModel, hazeState: HazeState) {
                                 containerColor = MaterialTheme.colorScheme.surface,
                                 contentColor = MaterialTheme.colorScheme.primary
                             ) {
-                                Icon(painter = painterResource(id = R.drawable.ic_custom_movie), contentDescription = "Movie / Anime")
+                                Icon(painter = painterResource(id = R.drawable.ic_custom_movie), contentDescription = stringResource(R.string.fab_movie_anime))
                             }
                         }
 
                         Row(verticalAlignment = Alignment.CenterVertically) {
-                            Text("Import", color = Color.White, fontWeight = FontWeight.Medium, modifier = Modifier.padding(end = 8.dp))
+                            Text(stringResource(R.string.fab_import), color = Color.White, fontWeight = FontWeight.Medium, modifier = Modifier.padding(end = 8.dp))
                             SmallFloatingActionButton(onClick = { isFabExpanded = false; importText() },
                                 containerColor = MaterialTheme.colorScheme.surface,
                                 contentColor = MaterialTheme.colorScheme.primary) {
-                                Icon(painterResource(R.drawable.ic_transfer_import), contentDescription = "Import bookmarks or notes")
+                                Icon(painterResource(R.drawable.ic_transfer_import), contentDescription = stringResource(R.string.fab_import))
                             }
                         }
 
                         // Quick Note
                         Row(verticalAlignment = Alignment.CenterVertically) {
-                            Text("Quick Note", color = Color.White, fontWeight = FontWeight.Medium, modifier = Modifier.padding(end = 8.dp))
+                            Text(stringResource(R.string.quick_note_title), color = Color.White, fontWeight = FontWeight.Medium, modifier = Modifier.padding(end = 8.dp))
                             SmallFloatingActionButton(
                                 onClick = {
                                     isFabExpanded = false
@@ -518,13 +519,13 @@ fun ClassicExpandingFab(viewModel: CobaltViewModel, hazeState: HazeState) {
                                 containerColor = MaterialTheme.colorScheme.surface,
                                 contentColor = MaterialTheme.colorScheme.primary
                             ) {
-                                Icon(painter = painterResource(id = R.drawable.ic_custom_edit), contentDescription = "Quick Note")
+                                Icon(painter = painterResource(id = R.drawable.ic_custom_edit), contentDescription = stringResource(R.string.quick_note_title))
                             }
                         }
 
                         // Voice Memo
                         Row(verticalAlignment = Alignment.CenterVertically) {
-                            Text("Voice Memo", color = Color.White, fontWeight = FontWeight.Medium, modifier = Modifier.padding(end = 8.dp))
+                            Text(stringResource(R.string.fab_voice_memo), color = Color.White, fontWeight = FontWeight.Medium, modifier = Modifier.padding(end = 8.dp))
                             SmallFloatingActionButton(
                                 onClick = {
                                     isFabExpanded = false
@@ -533,13 +534,13 @@ fun ClassicExpandingFab(viewModel: CobaltViewModel, hazeState: HazeState) {
                                 containerColor = MaterialTheme.colorScheme.surface,
                                 contentColor = MaterialTheme.colorScheme.primary
                             ) {
-                                Icon(painter = painterResource(id = R.drawable.ic_custom_voice), contentDescription = "Voice Memo")
+                                Icon(painter = painterResource(id = R.drawable.ic_custom_voice), contentDescription = stringResource(R.string.fab_voice_memo))
                             }
                         }
 
                         // New Folder
                         Row(verticalAlignment = Alignment.CenterVertically) {
-                            Text("New Folder", color = Color.White, fontWeight = FontWeight.Medium, modifier = Modifier.padding(end = 8.dp))
+                            Text(stringResource(R.string.fab_new_folder), color = Color.White, fontWeight = FontWeight.Medium, modifier = Modifier.padding(end = 8.dp))
                             SmallFloatingActionButton(
                                 onClick = {
                                     isFabExpanded = false
@@ -548,13 +549,13 @@ fun ClassicExpandingFab(viewModel: CobaltViewModel, hazeState: HazeState) {
                                 containerColor = MaterialTheme.colorScheme.surface,
                                 contentColor = MaterialTheme.colorScheme.primary
                             ) {
-                                Icon(painter = painterResource(id = R.drawable.ic_custom_add_folder), contentDescription = "New Folder")
+                                Icon(painter = painterResource(id = R.drawable.ic_custom_add_folder), contentDescription = stringResource(R.string.fab_new_folder))
                             }
                         }
 
                         // New Item
                         Row(verticalAlignment = Alignment.CenterVertically) {
-                            Text("New Item", color = Color.White, fontWeight = FontWeight.Medium, modifier = Modifier.padding(end = 8.dp))
+                            Text(stringResource(R.string.fab_new_item), color = Color.White, fontWeight = FontWeight.Medium, modifier = Modifier.padding(end = 8.dp))
                             SmallFloatingActionButton(
                                 onClick = {
                                     isFabExpanded = false
@@ -563,7 +564,7 @@ fun ClassicExpandingFab(viewModel: CobaltViewModel, hazeState: HazeState) {
                                 containerColor = MaterialTheme.colorScheme.surface,
                                 contentColor = MaterialTheme.colorScheme.primary
                             ) {
-                                Icon(painter = painterResource(id = R.drawable.ic_custom_plus), contentDescription = "New Item")
+                                Icon(painter = painterResource(id = R.drawable.ic_custom_plus), contentDescription = stringResource(R.string.fab_new_item))
                             }
                         }
                     }
@@ -607,7 +608,7 @@ fun ClassicExpandingFab(viewModel: CobaltViewModel, hazeState: HazeState) {
                     val rotation by animateFloatAsState(targetValue = if (isFabExpanded) 45f else 0f)
                     Icon(
                         painter = painterResource(id = R.drawable.ic_custom_plus),
-                        contentDescription = "Add options",
+                        contentDescription = stringResource(R.string.fab_add_options),
                         modifier = Modifier.graphicsLayer(rotationZ = rotation)
                     )
                 }
@@ -792,19 +793,19 @@ fun QuickNoteBottomSheet(
                                     }
                                 ) {
                                     Text(
-                                        "Cancel",
+                                        stringResource(R.string.action_cancel),
                                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                                         fontSize = 14.sp
                                     )
                                 }
 
                                 Row(verticalAlignment = Alignment.CenterVertically) {
-                                    Text("Quick Note", style = MaterialTheme.typography.titleMedium,
+                                    Text(stringResource(R.string.quick_note_title), style = MaterialTheme.typography.titleMedium,
                                         fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.onSurface)
                                     onContinueInEditor?.let { continueEditing ->
                                         IconButton(onClick = continueEditing, enabled = !isSaving, modifier = Modifier.size(36.dp)) {
                                             Icon(painterResource(R.drawable.ic_custom_link_external),
-                                                "Save draft and continue in full editor", modifier = Modifier.size(18.dp))
+                                                stringResource(R.string.quick_note_save_and_open), modifier = Modifier.size(18.dp))
                                         }
                                     }
                                 }
@@ -826,7 +827,7 @@ fun QuickNoteBottomSheet(
                                             color = MaterialTheme.colorScheme.onPrimary
                                         )
                                     } else {
-                                        Text("Save", fontSize = 13.sp, fontWeight = FontWeight.Bold)
+                                        Text(stringResource(R.string.quick_note_save), fontSize = 13.sp, fontWeight = FontWeight.Bold)
                                     }
                                 }
                             }
@@ -864,7 +865,7 @@ fun QuickNoteBottomSheet(
                                     decorationBox = { innerTextField ->
                                         if (captureTitle.isEmpty()) {
                                             Text(
-                                                text = "Title",
+                                                text = stringResource(R.string.quick_note_title_field),
                                                 style = MaterialTheme.typography.headlineSmall.copy(
                                                     color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.4f),
                                                     fontSize = 20.sp,
@@ -894,13 +895,13 @@ fun QuickNoteBottomSheet(
                                 // 3. Body Input (Borderless or Markdown Preview)
                                 draftError?.let {
                                     Text(it, color = MaterialTheme.colorScheme.error)
-                                    TextButton(onClick = onRetryDraft) { Text("Retry loading draft") }
+                                    TextButton(onClick = onRetryDraft) { Text(stringResource(R.string.quick_note_retry_draft)) }
                                 }
                                 if (savedDraftPreview != null) {
-                                    Text(if (locallyEdited) "Your pasted text is saved. Continue in the full editor." else "Resume your saved draft in the full editor.")
+                                    Text(stringResource(if (locallyEdited) R.string.quick_note_resume_saved else R.string.quick_note_resume_draft))
                                     Text(savedDraftPreview, maxLines = 3)
                                     TextButton(onClick = onContinueInEditor ?: onRestoreDraft, enabled = !isSaving) {
-                                        Text(if (locallyEdited) "Continue editing" else "Resume draft")
+                                        Text(stringResource(if (locallyEdited) R.string.quick_note_continue_editing else R.string.quick_note_resume_draft_action))
                                     }
                                 } else if (!isPreviewMode) {
                                     CobaltSelectionFormattingScope(contentValue, { updated ->
@@ -926,7 +927,7 @@ fun QuickNoteBottomSheet(
                                         decorationBox = { innerTextField ->
                                             if (contentValue.text.isEmpty()) {
                                                 Text(
-                                                    text = "Start typing thoughts in markdown...",
+                                                    text = stringResource(R.string.quick_note_hint),
                                                     style = MaterialTheme.typography.bodyLarge.copy(
                                                         color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.4f),
                                                         fontSize = 15.sp,
@@ -951,7 +952,7 @@ fun QuickNoteBottomSheet(
                                     ) {
                                         if (contentValue.text.isBlank()) {
                                             Text(
-                                                text = "Nothing to preview yet. Start typing in Edit mode!",
+                                                text = stringResource(R.string.quick_note_preview_empty),
                                                 style = MaterialTheme.typography.bodyMedium,
                                                 color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.5f)
                                             )

@@ -49,4 +49,39 @@
     <string name="settings_import_export_summary">Browser bookmarks and Markdown notes</string>
     <string name="settings_backup_restore">Backup &amp; restore</string>
     <string name="settings_backup_restore_summary">Encrypted copies of your library</string>
+
+    <string name="action_cancel">Cancel</string>
+
+    <!-- Quick note -->
+    <string name="quick_note_title">Quick Note</string>
+    <string name="quick_note_title_field">Title</string>
+    <string name="quick_note_hint">Start typing thoughts in markdown…</string>
+    <string name="quick_note_save">Save</string>
+    <string name="quick_note_save_and_open">Save draft and continue in full editor</string>
+    <string name="quick_note_resume_saved">Your pasted text is saved. Continue in the full editor.</string>
+    <string name="quick_note_resume_draft">Resume your saved draft in the full editor.</string>
+    <string name="quick_note_continue_editing">Continue editing</string>
+    <string name="quick_note_resume_draft_action">Resume draft</string>
+    <string name="quick_note_retry_draft">Retry loading draft</string>
+    <string name="quick_note_preview_empty">Nothing to preview yet. Start typing in Edit mode!</string>
+
+    <!-- Add menu -->
+    <string name="fab_add_options">Add options</string>
+    <string name="fab_expanded">Expanded</string>
+    <string name="fab_collapsed">Collapsed</string>
+    <string name="fab_choose_action">Choose an action</string>
+    <string name="fab_add_to_cobalt">Add to Cobalt</string>
+    <string name="fab_more_actions">More actions</string>
+    <string name="fab_note">Note</string>
+    <string name="fab_link">Link</string>
+    <string name="fab_image">Image</string>
+    <string name="fab_voice">Voice</string>
+    <string name="fab_import">Import</string>
+    <string name="fab_more">More</string>
+    <string name="fab_movie_anime">Movie / Anime</string>
+    <string name="fab_new_folder">New Folder</string>
+    <string name="fab_video">Video</string>
+    <string name="fab_code">Code</string>
+    <string name="fab_voice_memo">Voice Memo</string>
+    <string name="fab_new_item">New Item</string>
 </resources>

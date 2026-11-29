@@ -1,0 +1,86 @@
+<resources>
+    <string name="app_name">Cobalt 中文</string>
+    <string name="shortcut_smart_selection_short">智能采集</string>
+    <string name="shortcut_smart_selection_long">智能截取屏幕内容</string>
+    <string name="shortcut_quick_note_short">速记</string>
+    <string name="shortcut_quick_note_long">新建速记</string>
+
+    <!-- Text & Fonts Preview Strings -->
+    <string name="text_fonts_title">文字与字体</string>
+    <string name="text_fonts_subtitle">排版、本地字体、字号与实时预览</string>
+    <string name="preview_heading">排版效果预览</string>
+    <string name="preview_paragraph_prefix">Cobalt 用清爽的排版呈现笔记，支持</string>
+    <string name="preview_paragraph_bold">加粗强调</string>
+    <string name="preview_paragraph_middle">、</string>
+    <string name="preview_paragraph_italic">流畅斜体</string>
+    <string name="preview_paragraph_strike">划掉的想法</string>
+    <string name="preview_paragraph_and">以及</string>
+    <string name="preview_paragraph_link">可点击的链接</string>
+    <string name="preview_inline_code">LocalCobaltTypography.current</string>
+    <string name="preview_checklist">检查本地排版参数</string>
+    <string name="preview_quote">设计不只是外观和手感，设计是它如何工作。</string>
+    <string name="preview_code_block">fun calculateMetrics(size: Int) = size * 1.5f</string>
+    <string name="preview_rtl_urdu">یہ ایک اردو جملہ ہے تاکہ متبادل خطاطی کی تصدیق کی جا سکے۔</string>
+
+    <string name="reset_typography_confirm_title">重置排版设置？</string>
+    <string name="reset_typography_confirm_message">将恢复默认字体、字号、字重、行高和间距。</string>
+    <string name="reset_typography_confirm_action">重置</string>
+    <string name="reset_typography_cancel_action">取消</string>
+    <string name="reset_typography_undo_action">撤销</string>
+    <string name="reset_typography_snackbar">排版已恢复默认</string>
+
+    <!-- Title resolution and fallbacks (Issue #21) -->
+    <string name="title_untitled_image">未命名图片</string>
+    <string name="title_untitled_video">未命名视频</string>
+    <string name="title_untitled_audio">未命名音频</string>
+    <string name="title_untitled_voice_memo">未命名语音</string>
+    <string name="title_untitled_file">未命名文件</string>
+    <string name="title_untitled_screenshot">未命名截图</string>
+    <string name="title_untitled_note">未命名笔记</string>
+    <string name="title_untitled_link">未命名链接</string>
+    <string name="title_untitled_item">未命名条目</string>
+    <string name="title_voice_memo_timestamp">语音，%s</string>
+    <string name="title_photo_timestamp">照片，%s</string>
+
+    <!-- Web Companion -->
+    <string name="web_companion_title">网页伴侣</string>
+    <string name="web_companion_subtitle">通过局域网在电脑上访问你的笔记</string>
+    <string name="settings_import_export">导入与导出</string>
+    <string name="settings_import_export_summary">浏览器书签与 Markdown 笔记</string>
+    <string name="settings_backup_restore">备份与恢复</string>
+    <string name="settings_backup_restore_summary">资料库的加密副本</string>
+
+    <!-- Quick note -->
+    <string name="action_cancel">取消</string>
+    <string name="quick_note_title">速记</string>
+    <string name="quick_note_title_field">标题</string>
+    <string name="quick_note_hint">在这里记下想法，支持 Markdown…</string>
+    <string name="quick_note_save">保存</string>
+    <string name="quick_note_save_and_open">保存草稿并在完整编辑器中继续</string>
+    <string name="quick_note_resume_saved">你粘贴的内容已保存，可在完整编辑器中继续。</string>
+    <string name="quick_note_resume_draft">在完整编辑器中继续上次的草稿。</string>
+    <string name="quick_note_continue_editing">继续编辑</string>
+    <string name="quick_note_resume_draft_action">恢复草稿</string>
+    <string name="quick_note_retry_draft">重新加载草稿</string>
+    <string name="quick_note_preview_empty">还没有内容，切到编辑模式开始写吧。</string>
+
+    <!-- Add menu -->
+    <string name="fab_add_options">添加选项</string>
+    <string name="fab_expanded">已展开</string>
+    <string name="fab_collapsed">已收起</string>
+    <string name="fab_choose_action">选择一个操作</string>
+    <string name="fab_add_to_cobalt">添加到 Cobalt</string>
+    <string name="fab_more_actions">更多操作</string>
+    <string name="fab_note">笔记</string>
+    <string name="fab_link">链接</string>
+    <string name="fab_image">图片</string>
+    <string name="fab_voice">语音</string>
+    <string name="fab_import">导入</string>
+    <string name="fab_more">更多</string>
+    <string name="fab_movie_anime">电影 / 番剧</string>
+    <string name="fab_new_folder">新建文件夹</string>
+    <string name="fab_video">视频</string>
+    <string name="fab_code">代码</string>
+    <string name="fab_voice_memo">语音备忘</string>
+    <string name="fab_new_item">新条目</string>
+</resources>
